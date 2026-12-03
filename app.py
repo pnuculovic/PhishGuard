@@ -130,7 +130,10 @@ with tab1:
         fig.patch.set_alpha(0)
         ax.set_facecolor("none")
         colors = ["#d62728" if v < 0 else "#2ca02c" for v in top_sorted["Impact"]]
-        ax.barh([FRIENDLY[f] for f in top_sorted["Feature"]], top_sorted["Impact"], color=colors)
+        bars = ax.barh([FRIENDLY[f] for f in top_sorted["Feature"]], top_sorted["Impact"], color=colors)
+        ax.bar_label(bars, labels=[f"{v:+.2f}" for v in top_sorted["Impact"]],
+                     padding=4, color="#c9d1d9", fontsize=9)
+        ax.margins(x=0.15)
         ax.axvline(0, color="#888", lw=0.8)
         for side in ["top", "right"]:
             ax.spines[side].set_visible(False)
