@@ -3,6 +3,7 @@ from urllib.parse import urlparse
 
 def extract_features(url):
     url = str(url).strip()
+    url = url.rstrip("/")
     parsed = urlparse(url if "://" in url else "http://" + url)
     domain = parsed.netloc.lower()
     length = len(url) if len(url) > 0 else 1
